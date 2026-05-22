@@ -3,14 +3,17 @@
 A tiny macOS menu-bar app that forces Electron / Chromium apps to launch with
 `--use-angle=gl`, and keeps them that way across auto-updates.
 
-Some Macs (particularly Intel models, certain external displays, and a handful
-of GPU/driver combinations) render Electron apps with visible flickering,
-black flashes, or laggy scrolling under the default ANGLE backend. Switching
-ANGLE to the OpenGL backend fixes it. The catch is that you have to relaunch
-every affected app with `--use-angle=gl`, and any auto-update silently undoes
-whatever you patched in.
+Aimed at older Intel Macs running modern macOS via
+[OpenCore-Legacy-Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher).
+On these machines Electron apps tend to render with visible flickering,
+black flashes, or laggy scrolling under the default ANGLE (Metal) backend.
+Switching ANGLE to the OpenGL backend fixes it. The catch is that you have
+to relaunch every affected app with `--use-angle=gl`, and any auto-update
+silently undoes whatever you patched in.
 
 This app does it for you.
+
+Tested on macOS 15.7.7 (Sequoia) via OCLP on a Mac Pro 6,1 (2013).
 
 ## How it works
 
@@ -45,7 +48,8 @@ automatically.
 
 ## Requirements
 
-- macOS 14 (Sonoma) or later
+- macOS 14 (Sonoma) or later — built and tested on macOS 15.7.7 via OCLP on
+  a Mac Pro 6,1
 - Swift 5.9 toolchain (Xcode 15+ or `swift` on PATH)
 
 ## Build
