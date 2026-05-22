@@ -1,0 +1,16 @@
+.build/
+.swiftpm/
+DerivedData/
+Package.resolved
+*.xcodeproj
+*.xcworkspace
+
+ElectronAnglePatch.app/
+
+.DS_Store
+*.swp
+*~
+
+.claude/
+
+legacy/electron-angle-patch.bin
